@@ -1,0 +1,78 @@
+# ============================================================================
+# Terraform Variables Configuration
+# Production-Grade OCI Enterprise Setup - India Region
+# ============================================================================
+# Copy this file to terraform.tfvars and fill in your values
+# NEVER commit terraform.tfvars to version control!
+
+# ============================================================================
+# Provider Configuration (REQUIRED)
+# ============================================================================
+tenancy_ocid     = "ocid1.tenancy.oc1..xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+user_ocid        = "ocid1.user.oc1..xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+fingerprint      = "xx:xx:xx:xx:xx:xx:xx:xx:xx:xx:xx:xx:xx:xx:xx:xx"
+private_key_path = "~/.oci/oci_api_key.pem"
+
+# ============================================================================
+# Region Configuration (REQUIRED)
+# ============================================================================
+# Choose: "mumbai" or "hyderabad"
+region_key = "mumbai"  # Options: "mumbai" (ap-mumbai-1) or "hyderabad" (ap-hyderabad-1)
+
+# Optional: Override region if needed
+# region = "ap-mumbai-1"
+
+# ============================================================================
+# Environment Configuration
+# ============================================================================
+environment   = "prod"        # Options: "dev", "stage", "prod"
+cost_center   = "platform-ops"
+backup_policy  = "gold"       # Options: "bronze", "silver", "gold", "none"
+compliance_tag = "standard"
+
+# ============================================================================
+# Security Configuration
+# ============================================================================
+vault_type        = "DEFAULT"  # Options: "DEFAULT" (software) or "VIRTUAL_PRIVATE" (HSM)
+enable_vault      = true
+enable_cloud_guard = true
+
+# ============================================================================
+# Network Configuration
+# ============================================================================
+create_ecommerce_dev_network   = true
+create_ecommerce_stage_network = false  # Set to true to create stage network
+create_ecommerce_prod_network  = false  # Set to true to create prod network
+
+# ============================================================================
+# IAM User Assignment (OPTIONAL)
+# ============================================================================
+# Add user OCIDs to automatically assign them to groups
+# platform_admin_user_ids = ["ocid1.user.oc1..xxxxx"]
+# ecommerce_dev_user_ids  = ["ocid1.user.oc1..xxxxx"]
+# ecommerce_ops_user_ids  = ["ocid1.user.oc1..xxxxx"]
+# ecommerce_prod_user_ids = ["ocid1.user.oc1..xxxxx"]
+
+# ============================================================================
+# SSH Configuration (OPTIONAL)
+# ============================================================================
+# Option 1: Direct key
+# ssh_public_key = "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQC..."
+
+# Option 2: Path to key file
+# ssh_public_key_path = "~/.ssh/id_rsa.pub"
+
+# ============================================================================
+# Feature Flags
+# ============================================================================
+enable_platform_sandbox = true
+enable_compartment_delete = false  # Set to false for production
+
+# ============================================================================
+# Additional Tags (OPTIONAL)
+# ============================================================================
+# additional_tags = {
+#   "CustomTag1" = "Value1"
+#   "CustomTag2" = "Value2"
+# }
+
