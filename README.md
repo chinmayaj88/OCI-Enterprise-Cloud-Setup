@@ -213,14 +213,6 @@ Chinmaya Jena
 - [Networking Guide](./infrastructure/networking/)
 - [Security Guide](./security/)
 - [Terraform Modules](./iac/terraform/)
-
-### Department Guides
-
-- [IT Operations](./departments/it-operations/)
-- [Finance](./departments/finance/)
-- [Development](./departments/development/)
-- [Security & Compliance](./departments/security-compliance/)
-
 ---
 
 **Ready to build an enterprise-grade cloud? Start with the [Getting Started Guide](./guides/getting-started/prerequisites.md)!**
